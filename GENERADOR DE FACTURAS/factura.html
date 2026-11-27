@@ -270,6 +270,8 @@
         .pdf-export .invoice-details { width: 45%; text-align: right; }
         .pdf-export .info-row { justify-content: flex-end; }
         .pdf-export .invoice-summary { width: 55%; margin-top: 0; }
+        .pdf-export .invoice-bottom { flex-direction: row; align-items: flex-end; }
+        .pdf-export .bank-info { order: 0; }
         .pdf-export .invoice-table { min-width: 0; }
 
         .invoice-header {
@@ -414,6 +416,36 @@
         .invoice-table td:last-child {
             text-align: right;
             font-weight: 600;
+        }
+
+        /* Bank details bottom-left, totals bottom-right */
+        .invoice-bottom {
+            display: flex;
+            align-items: flex-end;
+            gap: 1.5rem;
+        }
+
+        .bank-info {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-left: 3px solid var(--accent);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .bank-label {
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.2rem;
+        }
+
+        .bank-iban {
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
         }
 
         .invoice-summary {
@@ -640,6 +672,11 @@
                 width: 100%;
                 margin-top: 2rem;
             }
+            .invoice-bottom {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .bank-info { order: 2; }
             /* Make table scrollable on small screens */
             .invoice-table-wrapper {
                 width: 100%;
@@ -925,6 +962,14 @@
                     </table>
                 </div>
 
+                <div class="invoice-bottom">
+                <div class="bank-info">
+                    <div class="bank-label">Datos para el pago</div>
+                    <div>Banco Santander</div>
+                    <div>Titular: Sonia Fidalgo García</div>
+                    <div class="bank-iban">IBAN: ES12 0049 7799 5928 1002 2174</div>
+                </div>
+
                 <div class="invoice-summary">
                     <div class="summary-row">
                         <span>Suma Neto:</span>
@@ -950,6 +995,7 @@
                         <span>TOTAL:</span>
                         <span id="out-total">0.00 €</span>
                     </div>
+                </div>
                 </div>
 
                 <div class="invoice-footer">
